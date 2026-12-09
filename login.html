@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NURA NINI BOT | Login</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="login card"><div class="flower">🌸</div><h1>NURA NINI BOT</h1><p>Private admin dashboard</p><form id="login"><input id="password" type="password" placeholder="Admin password" required><button>Login</button></form><p id="msg" class="muted"></p></main>
+<script>document.querySelector('#login').addEventListener('submit',async e=>{e.preventDefault();const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.querySelector('#password').value})});const d=await r.json();if(d.ok)location.href='/';else document.querySelector('#msg').textContent=d.error||'Login failed';});</script></body></html>
